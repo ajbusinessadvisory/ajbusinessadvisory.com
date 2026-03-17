@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AJ Business Advisory | Zero Processing Fees | Bay Area</title>
+  <meta name="description" content="AJ Business Advisory helps Bay Area merchants eliminate credit card processing fees with the Cash Swipe model. Free consultation."/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0f1e; --card: rgba(255,255,255,0.03);
+      --border: rgba(0,180,255,0.18); --cyan: #00d4ff; --green: #00d4aa;
+      --text: #e0f4ff; --muted: #6a9abb; --accent: #0073e6;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-thumb { background: #1a4a6a; border-radius: 3px; }
+
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,15,30,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo-badge {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: linear-gradient(135deg,#0090ff,#00d4aa);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 14px; color: #fff;
+      animation: glow 3s infinite;
+    }
+    .logo-name { font-weight: 700; font-size: 15px; color: var(--text); }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a { color: #8bbedd; font-size: 13px; text-decoration: none; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--cyan); }
+    .lang-wrap { display: flex; gap: 4px; margin-left: 8px; }
+    .lang-btn {
+      padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border);
+      background: transparent; color: #6699bb; font-size: 11px;
+      cursor: pointer; font-weight: 600; transition: all 0.2s;
+    }
+    .lang-btn.active { background: rgba(0,180,255,0.18); color: var(--cyan); }
+
+    .hero {
+      min-height: 88vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 60px 24px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(0,120,255,0.12) 0%, transparent 70%);
+      position: relative;
+    }
+    .grid-bg {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(0,180,255,0.03) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(0,180,255,0.03) 1px,transparent 1px);
+      background-size: 50px 50px;
+    }
+    .hero-inner { max-width: 700px; position: relative; z-index: 2; animation: fadeUp 0.7s ease; }
+    .hero-badge {
+      display: inline-block; padding: 6px 18px; border-radius: 20px;
+      border: 1px solid rgba(0,180,255,0.35); font-size: 11px;
+      color: var(--cyan); letter-spacing: 1.5px; margin-bottom: 28px;
+      background: rgba(0,180,255,0.07);
+    }
+    h1 {
+      font-size: clamp(32px,5vw,58px); font-weight: 800; line-height: 1.15;
+      background: linear-gradient(135deg,#fff 0%,#7dd8ff 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 22px;
+    }
+    .hero-sub { font-size: 17px; color: #8bbedd; line-height: 1.7; margin-bottom: 40px; max-width: 580px; margin-left: auto; margin-right: auto; }
+    .btn-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 60px; }
+    .btn-primary {
+      padding: 14px 32px; border-radius: 10px; border: none;
+      background: linear-gradient(135deg,#0073e6,#00b8d4);
+      color: #fff; font-size: 15px; font-weight: 700; cursor: pointer;
+      animation: glow 3s infinite; transition: transform 0.2s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-primary:hover { transform: scale(1.04); filter: brightness(1.1); }
+    .btn-secondary {
+      padding: 14px 32px; border-radius: 10px;
+      border: 1px solid rgba(0,180,255,0.4);
+      background: rgba(0,180,255,0.08);
+      color: #7dd8ff; font-size: 15px; font-weight: 600; cursor: pointer;
+      transition: transform 0.2s; text-decoration: none; display: inline-block;
+    }
+    .btn-secondary:hover { transform: scale(1.04); }
+    .stats { display: flex; gap: 40px; justify-content: center; flex-wrap: wrap; }
+    .stat-val { font-size: 32px; font-weight: 800; color: var(--cyan); }
+    .stat-label { font-size: 12px; color: #5a8aaa; letter-spacing: 0.5px; }
+
+    section { padding: 80px 32px; }
+    .section-header { text-align: center; margin-bottom: 52px; }
+    .section-header h2 { font-size: 34px; font-weight: 800; color: var(--text); margin-bottom: 14px; }
+    .divider { width: 50px; height: 3px; background: linear-gradient(90deg,#0073e6,#00d4aa); margin: 0 auto; }
+
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 24px; max-width: 1100px; margin: 0 auto; }
+    .card {
+      padding: 28px; border-radius: 14px;
+      background: var(--card); border: 1px solid var(--border);
+      transition: transform 0.3s;
+    }
+    .card:hover { transform: translateY(-4px); }
+    .card-icon { font-size: 34px; margin-bottom: 16px; }
+    .card h3 { font-size: 17px; font-weight: 700; color: #c8e8ff; margin-bottom: 10px; }
+    .card p { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+
+    /* PROBLEM SECTION */
+    .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 800px; margin: 0 auto 40px; }
+    .problem-card {
+      padding: 36px 28px; border-radius: 14px;
+      background: rgba(255,60,60,0.04); border: 1px solid rgba(255,80,80,0.18);
+      text-align: center;
+    }
+    .problem-amount { font-size: 52px; font-weight: 800; color: #ff5555; line-height: 1; margin-bottom: 10px; }
+    .problem-label { font-size: 10px; letter-spacing: 2px; color: rgba(255,120,120,0.6); text-transform: uppercase; margin-bottom: 10px; }
+    .problem-desc { font-size: 13px; color: #6a7a8a; line-height: 1.6; }
+    .problem-note {
+      max-width: 800px; margin: 0 auto;
+      background: var(--card); border-left: 3px solid var(--cyan);
+      padding: 20px 28px; border-radius: 0 10px 10px 0;
+      font-size: 14px; color: var(--muted); line-height: 1.75;
+    }
+    .problem-note strong { color: #7dd8ff; }
+
+    /* HOW IT WORKS */
+    .steps-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; max-width: 900px; margin: 0 auto; }
+    .step-card {
+      padding: 36px 28px; border-radius: 14px;
+      background: var(--card); border: 1px solid var(--border);
+      position: relative; overflow: hidden;
+    }
+    .step-num { font-size: 72px; font-weight: 800; color: rgba(0,180,255,0.04); position: absolute; top: -10px; right: 14px; line-height: 1; }
+    .step-label { font-size: 9px; letter-spacing: 3px; color: var(--cyan); text-transform: uppercase; margin-bottom: 16px; }
+    .step-title { font-size: 20px; font-weight: 700; color: #c8e8ff; margin-bottom: 10px; }
+    .step-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+    /* WHO WE SERVE */
+    .serve-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; max-width: 900px; margin: 0 auto 40px; }
+    .serve-card {
+      padding: 28px 16px; border-radius: 12px; text-align: center;
+      background: var(--card); border: 1px solid var(--border);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .serve-card:hover { transform: translateY(-3px); border-color: rgba(0,180,255,0.4); }
+    .serve-icon { font-size: 28px; margin-bottom: 12px; display: block; }
+    .serve-name { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+
+    /* EXAMPLE */
+    .example-box {
+      max-width: 800px; margin: 0 auto;
+      background: var(--card); border: 1px solid rgba(0,180,255,0.2);
+      border-radius: 14px; overflow: hidden;
+    }
+    .example-header {
+      padding: 16px 28px; background: rgba(0,180,255,0.06);
+      border-bottom: 1px solid rgba(0,180,255,0.12);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .example-header-left { display: flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: 2px; color: var(--cyan); text-transform: uppercase; }
+    .ex-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); animation: blink 2s infinite; }
+    .example-note { font-size: 11px; color: var(--muted); font-style: italic; }
+    .example-body { display: grid; grid-template-columns: 1fr 1fr; }
+    .ex-col { padding: 36px 28px; }
+    .ex-col:first-child { border-right: 1px solid rgba(255,255,255,0.04); }
+    .ex-col-label { font-size: 9px; letter-spacing: 2.5px; color: var(--muted); text-transform: uppercase; margin-bottom: 24px; }
+    .ex-line { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.03); }
+    .ex-line:last-child { border-bottom: none; }
+    .ex-lbl { font-size: 13px; color: #4a7a9a; }
+    .ex-val { font-size: 16px; font-weight: 700; color: var(--text); }
+    .ex-val.red { color: #ff5555; }
+    .savings-col { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 10px; min-height: 200px; }
+    .savings-label { font-size: 9px; letter-spacing: 2.5px; color: rgba(0,212,170,0.5); text-transform: uppercase; }
+    .savings-amount { font-size: 60px; font-weight: 800; color: var(--green); line-height: 1; }
+    .savings-sub { font-size: 12px; color: rgba(0,212,170,0.4); }
+
+    .calc-wrap { background: radial-gradient(ellipse at 50% 50%,rgba(0,100,200,0.08) 0%,transparent 70%); }
+    .calc-box { max-width: 560px; margin: 0 auto; text-align: center; }
+    .calc-inner {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 36px; text-align: left; margin-top: 32px;
+    }
+    .input-row { display: flex; gap: 10px; margin-top: 8px; }
+    input, select {
+      padding: 12px 14px; border-radius: 8px;
+      background: rgba(0,180,255,0.05); border: 1px solid rgba(0,180,255,0.22);
+      color: var(--text); font-size: 14px; font-family: inherit;
+      outline: none; width: 100%;
+    }
+    input::placeholder { color: #4a7a9a; }
+    .calc-result {
+      margin-top: 28px; padding: 24px; border-radius: 12px;
+      background: linear-gradient(135deg,rgba(0,115,230,0.15),rgba(0,212,170,0.15));
+      border: 1px solid rgba(0,212,170,0.3); text-align: center;
+      display: none; animation: fadeUp 0.4s ease;
+    }
+    .calc-result.show { display: block; }
+    .result-label { font-size: 12px; color: var(--green); letter-spacing: 1px; margin-bottom: 8px; }
+    .result-amount { font-size: 48px; font-weight: 900; color: var(--green); }
+    .result-note { font-size: 12px; color: #4a7a6a; margin-top: 10px; }
+
+    .form-box {
+      max-width: 620px; margin: 0 auto;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 36px;
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.5px; }
+    .success-msg {
+      display: none; padding: 32px; border-radius: 14px; text-align: center;
+      background: rgba(0,212,170,0.08); border: 1px solid rgba(0,212,170,0.3);
+      font-size: 17px; color: var(--green); max-width: 620px; margin: 0 auto;
+    }
+    .success-msg.show { display: block; animation: fadeUp 0.5s ease; }
+
+    .contact-bar {
+      display: flex; gap: 32px; justify-content: center; flex-wrap: wrap;
+      padding: 28px 32px; border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(0,180,255,0.03);
+    }
+    .contact-item { display: flex; align-items: center; gap: 10px; color: #8bbedd; font-size: 14px; text-decoration: none; }
+    .contact-item:hover { color: var(--cyan); }
+
+    footer {
+      border-top: 1px solid rgba(0,180,255,0.1);
+      padding: 24px 32px; text-align: center;
+      font-size: 12px; color: #3a6a88; letter-spacing: 0.5px;
+    }
+
+    @keyframes glow { 0%,100%{box-shadow:0 0 20px rgba(0,180,255,0.3)} 50%{box-shadow:0 0 40px rgba(0,180,255,0.6)} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+    @media(max-width:768px){
+      .problem-grid,.steps-grid { grid-template-columns:1fr; }
+      .serve-grid { grid-template-columns:1fr 1fr; }
+      .example-body { grid-template-columns:1fr; }
+      .ex-col:first-child { border-right:none; border-bottom:1px solid rgba(255,255,255,0.04); }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <div class="logo-badge">AJ</div>
+    <span class="logo-name">AJ Business Advisory</span>
+  </div>
+  <div class="nav-links">
+    <a href="#problem" data-en="The Problem" data-es="El Problema">The Problem</a>
+    <a href="#services" data-en="Services" data-es="Servicios">Services</a>
+    <a href="#calculator" data-en="Savings Calculator" data-es="Calculadora">Savings Calculator</a>
+    <a href="#contact" data-en="Contact" data-es="Contacto">Contact</a>
+    <div class="lang-wrap">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('es')">ES</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="grid-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-badge" data-en="BAY AREA · MERCHANT SERVICES ISO" data-es="BAY AREA · MERCHANT SERVICES ISO">BAY AREA · MERCHANT SERVICES ISO</div>
+    <h1 data-en="Stop Losing Money on Card Processing Fees." data-es="Deja de perder dinero en comisiones de tarjeta.">Stop Losing Money on Card Processing Fees.</h1>
+    <p class="hero-sub" data-en="We help independent Bay Area businesses eliminate unnecessary payment costs through a smarter pricing structure — without changing how you operate." data-es="Ayudamos a negocios independientes del Bay Area a eliminar costos innecesarios de pago con una estructura más inteligente — sin cambiar cómo operas.">
+      We help independent Bay Area businesses eliminate unnecessary payment costs through a smarter pricing structure — without changing how you operate.
+    </p>
+    <div class="btn-group">
+      <a href="#calculator" class="btn-primary" data-en="Calculate My Savings" data-es="Calcular mis Ahorros">Calculate My Savings</a>
+      <a href="#contact" class="btn-secondary" data-en="Get Free Consultation" data-es="Consulta Gratuita">Get Free Consultation</a>
+    </div>
+    <div class="stats">
+      <div><div class="stat-val">$0</div><div class="stat-label" data-en="Processing Fees Absorbed" data-es="Comisiones Absorbidas">Processing Fees Absorbed</div></div>
+      <div><div class="stat-val">48h</div><div class="stat-label" data-en="Setup Time" data-es="Instalación">Setup Time</div></div>
+      <div><div class="stat-val">100%</div><div class="stat-label" data-en="Revenue Kept" data-es="Ingresos Completos">Revenue Kept</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT BAR -->
+<div class="contact-bar">
+  <a href="tel:+16696662773" class="contact-item">📞 +1 (669) 666-2773</a>
+  <a href="mailto:andres@ajbusinessadvisory.com" class="contact-item">✉️ andres@ajbusinessadvisory.com</a>
+  <span class="contact-item">📍 Bay Area, California</span>
+</div>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="section-header">
+    <h2 data-en="The Cost You're Not Seeing." data-es="El costo que no estás viendo.">The Cost You're Not Seeing.</h2>
+    <div class="divider"></div>
+    <p style="color:var(--muted);font-size:15px;margin-top:16px;max-width:560px;margin-left:auto;margin-right:auto" data-en="Most businesses absorb 2%–4% in card processing fees every month. The statement arrives. The charge is accepted. No one questions it." data-es="La mayoría de negocios absorbe entre el 2% y el 4% en comisiones mensuales. El estado llega, el cargo se acepta. Nadie lo cuestiona.">
+      Most businesses absorb 2%–4% in card processing fees every month. The statement arrives. The charge is accepted. No one questions it.
+    </p>
+  </div>
+  <div class="problem-grid">
+    <div class="problem-card">
+      <div class="problem-label" data-en="Monthly Loss" data-es="Pérdida Mensual">Monthly Loss</div>
+      <div class="problem-amount">$5K</div>
+      <div class="problem-desc" data-en="Leaving your business every month in fees that could be restructured." data-es="Saliendo de tu negocio cada mes en comisiones que podrían restructurarse.">Leaving your business every month in fees that could be restructured.</div>
+    </div>
+    <div class="problem-card">
+      <div class="problem-label" data-en="Annual Loss" data-es="Pérdida Anual">Annual Loss</div>
+      <div class="problem-amount">$60K</div>
+      <div class="problem-desc" data-en="Year after year. Silently. Without anyone showing you an alternative." data-es="Año tras año. En silencio. Sin que nadie te muestre una alternativa.">Year after year. Silently. Without anyone showing you an alternative.</div>
+    </div>
+  </div>
+  <div class="problem-note">
+    <span data-en="This is not a processor problem. " data-es="Esto no es un problema del procesador. ">This is not a processor problem. </span><strong data-en="It is a structure problem." data-es="Es un problema de estructura.">It is a structure problem.</strong><span data-en=" Restructuring the payment layer requires no equipment changes, no processor changes, and no disruption to your operations." data-es=" Reestructurar la capa de pago no requiere cambios de equipo, ni de procesador, ni interrupciones en tu operación."> Restructuring the payment layer requires no equipment changes, no processor changes, and no disruption to your operations.</span>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" style="background:rgba(0,100,200,0.03)">
+  <div class="section-header">
+    <h2 data-en="What We Do" data-es="Qué Hacemos">What We Do</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="services-grid">
+    <div class="card">
+      <div class="card-icon">💳</div>
+      <h3 data-en="Eliminate Fee Absorption" data-es="Eliminar Absorción de Comisiones">Eliminate Fee Absorption</h3>
+      <p data-en="Transfer the cost of card processing to the cardholder through a compliant dual pricing structure. Your margins stay intact on every transaction." data-es="Transfiere el costo del procesamiento al tarjetahabiente mediante una estructura de doble precio. Tus márgenes quedan intactos en cada transacción.">Transfer the cost of card processing to the cardholder through a compliant dual pricing structure. Your margins stay intact on every transaction.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚙️</div>
+      <h3 data-en="Preserve Your Operations" data-es="Preservar tu Operación">Preserve Your Operations</h3>
+      <p data-en="No new equipment. No retraining. No workflow changes. Your business continues running exactly as it does today — with a smarter financial layer underneath." data-es="Sin equipo nuevo. Sin capacitación. Sin cambios en el flujo de trabajo. Tu negocio sigue operando exactamente igual — con una capa financiera más inteligente.">No new equipment. No retraining. No workflow changes. Your business continues running exactly as it does today — with a smarter financial layer underneath.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h3 data-en="Free Cost Analysis" data-es="Análisis de Costos Gratuito">Free Cost Analysis</h3>
+      <p data-en="We review your current processing statements and show you precisely what you're paying — and what you could retain. Real numbers, not estimates." data-es="Revisamos tus estados de cuenta actuales y te mostramos exactamente lo que pagas — y lo que podrías retener. Números reales, no estimados.">We review your current processing statements and show you precisely what you're paying — and what you could retain. Real numbers, not estimates.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🤝</div>
+      <h3 data-en="Local Bay Area Support" data-es="Soporte Local en Bay Area">Local Bay Area Support</h3>
+      <p data-en="Based in the Bay Area, we provide personalized in-person support. You'll always have a real person to call — not a help desk." data-es="Con base en el Bay Area, ofrecemos soporte personalizado y presencial. Siempre tendrás una persona real a quien llamar, no un call center.">Based in the Bay Area, we provide personalized in-person support. You'll always have a real person to call — not a help desk.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REAL EXAMPLE -->
+<section>
+  <div class="section-header">
+    <h2 data-en="In Real Numbers." data-es="En Números Reales.">In Real Numbers.</h2>
+    <div class="divider"></div>
+    <p style="color:var(--muted);font-size:15px;margin-top:16px" data-en="A restaurant processing $85,000/month. Before and after optimization." data-es="Un restaurante que procesa $85,000/mes. Antes y después de la optimización.">A restaurant processing $85,000/month. Before and after optimization.</p>
+  </div>
+  <div class="example-box">
+    <div class="example-header">
+      <div class="example-header-left"><div class="ex-dot"></div> <span data-en="Restaurant — $85,000 Monthly Volume" data-es="Restaurante — $85,000 Volumen Mensual">Restaurant — $85,000 Monthly Volume</span></div>
+      <div class="example-note" data-en="Illustrative example" data-es="Ejemplo ilustrativo">Illustrative example</div>
+    </div>
+    <div class="example-body">
+      <div class="ex-col">
+        <div class="ex-col-label" data-en="Current Structure" data-es="Estructura Actual">Current Structure</div>
+        <div class="ex-line"><span class="ex-lbl" data-en="Monthly Volume" data-es="Volumen Mensual">Monthly Volume</span><span class="ex-val">$85,000</span></div>
+        <div class="ex-line"><span class="ex-lbl" data-en="Processing Rate" data-es="Tasa de Procesamiento">Processing Rate</span><span class="ex-val">3.2%</span></div>
+        <div class="ex-line"><span class="ex-lbl" data-en="Monthly Fees Absorbed" data-es="Comisiones Mensuales Absorbidas">Monthly Fees Absorbed</span><span class="ex-val red">− $2,720</span></div>
+        <div class="ex-line"><span class="ex-lbl" data-en="Annual Cost to Business" data-es="Costo Anual al Negocio">Annual Cost to Business</span><span class="ex-val red">− $32,640</span></div>
+      </div>
+      <div class="ex-col">
+        <div class="savings-col">
+          <div class="savings-label" data-en="Annual Savings After Optimization" data-es="Ahorro Anual Después de Optimización">Annual Savings After Optimization</div>
+          <div class="savings-amount">$32,640</div>
+          <div class="savings-sub" data-en="Retained. Not sent to a processor." data-es="Retenido. No enviado al procesador.">Retained. Not sent to a processor.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section style="background:rgba(0,100,200,0.03)" id="how">
+  <div class="section-header">
+    <h2 data-en="Three Steps. No Disruption." data-es="Tres Pasos. Sin Interrupciones.">Three Steps. No Disruption.</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">I</div>
+      <div class="step-label" data-en="Step One" data-es="Paso Uno">Step One</div>
+      <div class="step-title" data-en="Review" data-es="Revisión">Review</div>
+      <div class="step-desc" data-en="We analyze your current processing statement to understand exactly what you're paying and how your fee structure is configured." data-es="Analizamos tu estado de cuenta actual para entender exactamente lo que pagas y cómo está configurada tu estructura de comisiones.">We analyze your current processing statement to understand exactly what you're paying and how your fee structure is configured.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">II</div>
+      <div class="step-label" data-en="Step Two" data-es="Paso Dos">Step Two</div>
+      <div class="step-title" data-en="Structure" data-es="Estructura">Structure</div>
+      <div class="step-desc" data-en="We design a compliant structure that eliminates or transfers unnecessary fee absorption — tailored to your business type and volume." data-es="Diseñamos una estructura cumplida que elimina o transfiere la absorción innecesaria de comisiones — adaptada a tu tipo de negocio y volumen.">We design a compliant structure that eliminates or transfers unnecessary fee absorption — tailored to your business type and volume.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">III</div>
+      <div class="step-label" data-en="Step Three" data-es="Paso Tres">Step Three</div>
+      <div class="step-title" data-en="Optimize" data-es="Optimización">Optimize</div>
+      <div class="step-desc" data-en="We implement the new structure with no new equipment, no operational changes, and complete transparency at every step." data-es="Implementamos la nueva estructura sin equipo nuevo, sin cambios operativos y con transparencia total en cada paso.">We implement the new structure with no new equipment, no operational changes, and complete transparency at every step.</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE SERVE -->
+<section>
+  <div class="section-header">
+    <h2 data-en="Who We Serve" data-es="A Quién Servimos">Who We Serve</h2>
+    <div class="divider"></div>
+    <p style="color:var(--muted);font-size:15px;margin-top:16px" data-en="Independent Bay Area businesses — not chains, not franchises. Where the owner is present and every margin point matters." data-es="Negocios independientes del Bay Area — no cadenas, no franquicias. Donde el dueño está presente y cada punto de margen importa.">Independent Bay Area businesses — not chains, not franchises. Where the owner is present and every margin point matters.</p>
+  </div>
+  <div class="serve-grid">
+    <div class="serve-card"><span class="serve-icon">🍽️</span><div class="serve-name" data-en="Restaurants" data-es="Restaurantes">Restaurants</div></div>
+    <div class="serve-card"><span class="serve-icon">☕</span><div class="serve-name" data-en="Cafés" data-es="Cafeterías">Cafés</div></div>
+    <div class="serve-card"><span class="serve-icon">💆</span><div class="serve-name" data-en="Med Spas" data-es="Med Spas">Med Spas</div></div>
+    <div class="serve-card"><span class="serve-icon">🦷</span><div class="serve-name" data-en="Dental" data-es="Dental">Dental</div></div>
+    <div class="serve-card"><span class="serve-icon">🔧</span><div class="serve-name" data-en="Auto Shops" data-es="Talleres">Auto Shops</div></div>
+    <div class="serve-card"><span class="serve-icon">✂️</span><div class="serve-name" data-en="Barbershops" data-es="Barberías">Barbershops</div></div>
+    <div class="serve-card"><span class="serve-icon">🛍️</span><div class="serve-name" data-en="Retail" data-es="Retail">Retail</div></div>
+    <div class="serve-card"><span class="serve-icon">🏢</span><div class="serve-name" data-en="Local Business" data-es="Negocio Local">Local Business</div></div>
+  </div>
+  <div class="problem-note" style="max-width:800px">
+    <strong data-en="We are not here to sell equipment." data-es="No estamos aquí para vender equipo.">We are not here to sell equipment.</strong><span data-en=" We are here to show you what you're currently paying — and whether there's room for improvement. You might already have a great setup. But if there's opportunity, you should know." data-es=" Estamos aquí para mostrarte lo que estás pagando actualmente — y si hay margen de mejora. Quizás ya tienes un buen setup. Pero si hay oportunidad, deberías saberlo."> We are here to show you what you're currently paying — and whether there's room for improvement. You might already have a great setup. But if there's opportunity, you should know.</span>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calculator" class="calc-wrap">
+  <div class="calc-box">
+    <div class="section-header">
+      <h2 data-en="Savings Calculator" data-es="Calculadora de Ahorros">Savings Calculator</h2>
+      <div class="divider"></div>
+      <p style="color:var(--muted);font-size:15px;margin-top:16px" data-en="Enter your monthly card volume and see how much you could save." data-es="Ingresa tu volumen mensual de tarjetas y descubre cuánto podrías ahorrar.">Enter your monthly card volume and see how much you could save.</p>
+    </div>
+    <div class="calc-inner">
+      <label style="font-size:13px;color:var(--muted);letter-spacing:.5px" data-en="Monthly Card Volume ($)" data-es="Volumen Mensual con Tarjeta ($)">Monthly Card Volume ($)</label>
+      <div class="input-row">
+        <input type="number" id="volInput" placeholder="e.g. 50000" min="0" />
+        <button class="btn-primary" style="white-space:nowrap;padding:12px 20px;font-size:13px" onclick="calcSavings()" data-en="Calculate" data-es="Calcular">Calculate</button>
+      </div>
+      <div class="calc-result" id="calcResult">
+        <div class="result-label" data-en="YOUR ESTIMATED ANNUAL SAVINGS" data-es="TU AHORRO ANUAL ESTIMADO">YOUR ESTIMATED ANNUAL SAVINGS</div>
+        <div class="result-amount" id="resultAmt"></div>
+        <div class="result-note" data-en="* Based on average processing fees of 2.7%. Actual savings may vary." data-es="* Basado en comisión promedio del 2.7%. El ahorro real puede variar.">* Based on average processing fees of 2.7%. Actual savings may vary.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <h2 data-en="Let's Talk" data-es="Hablemos">Let's Talk</h2>
+    <div class="divider"></div>
+    <p style="color:var(--muted);font-size:15px;margin-top:16px" data-en="Fill out the form and we'll reach out within 24 hours." data-es="Llena el formulario y te contactaremos en menos de 24 horas.">Fill out the form and we'll reach out within 24 hours.</p>
+  </div>
+
+  <form action='https://formspree.io/f/mqeygwkl' class='form-box' id='contactForm' method='POST'>
+    <input type="hidden" name="form-name" value="contact" />
+    <p style="display:none"><input name="bot-field" /></p>
+    <div class="field"><label data-en="Full Name" data-es="Nombre Completo">Full Name</label><input type="text" name="name" required /></div>
+    <div class="field"><label data-en="Business Name" data-es="Nombre del Negocio">Business Name</label><input type="text" name="business" /></div>
+    <div class="field"><label data-en="Phone Number" data-es="Teléfono">Phone Number</label><input type="tel" name="phone" /></div>
+    <div class="field"><label data-en="Email Address" data-es="Correo Electrónico">Email Address</label><input type="email" name="email" required /></div>
+    <div class="field"><label data-en="Current POS / Processor" data-es="POS / Procesador Actual">Current POS / Processor</label><input type="text" name="pos" placeholder="e.g. Toast, Square, Clover..." /></div>
+    <div class="field">
+      <label data-en="Monthly Card Volume (approx.)" data-es="Volumen Mensual con Tarjeta (aprox.)">Monthly Card Volume (approx.)</label>
+      <select name="volume">
+        <option value="">—</option>
+        <option data-en="Under $30k" data-es="Menos de $30k">Under $30k</option>
+        <option data-en="$30k – $75k" data-es="$30k – $75k">$30k – $75k</option>
+        <option data-en="$75k – $150k" data-es="$75k – $150k">$75k – $150k</option>
+        <option data-en="$150k+" data-es="$150k+">$150k+</option>
+      </select>
+    </div>
+    <button type="submit" class="btn-primary" style="width:100%;padding:15px;font-size:15px" data-en="Request Free Consultation" data-es="Solicitar Consulta Gratuita">Request Free Consultation</button>
+    <p style="font-size:11px;color:var(--muted);text-align:center" data-en="Private. Never shared. Andres Triana · AJ Business Advisory · Response within 24 hours." data-es="Privado. Nunca compartido. Andres Triana · AJ Business Advisory · Respuesta en 24 horas.">Private. Never shared. Andres Triana · AJ Business Advisory · Response within 24 hours.</p>
+  </form>
+  <div class="success-msg" id="successMsg">
+    ✅ <span data-en="Message received! We'll contact you within 24 hours." data-es="¡Mensaje recibido! Te contactaremos en menos de 24 horas.">Message received! We'll contact you within 24 hours.</span>
+  </div>
+</section>
+
+<div class="contact-bar">
+  <a href="tel:+16696662773" class="contact-item">📞 +1 (669) 666-2773</a>
+  <a href="mailto:andres@ajbusinessadvisory.com" class="contact-item">✉️ andres@ajbusinessadvisory.com</a>
+  <span class="contact-item">📍 Bay Area, California</span>
+</div>
+
+<footer>
+  AJ Business Advisory · Bay Area, CA · Merchant Services ISO · <a href="tel:+16696662773" style="color:#5a8aaa;text-decoration:none">+1 (669) 666-2773</a> · <a href="mailto:andres@ajbusinessadvisory.com" style="color:#5a8aaa;text-decoration:none">andres@ajbusinessadvisory.com</a>
+</footer>
+
+<script>
+  let currentLang = 'en';
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.querySelectorAll('[data-en]').forEach(el => {
+      if (el.tagName === 'INPUT' || el.tagName === 'OPTION') return;
+      el.textContent = el.getAttribute('data-' + lang);
+    });
+    document.querySelectorAll('.lang-btn').forEach((btn, i) => {
+      btn.classList.toggle('active', (i === 0 && lang === 'en') || (i === 1 && lang === 'es'));
+    });
+    document.getElementById('volInput').placeholder = lang === 'en' ? 'e.g. 50000' : 'ej. 50000';
+  }
+
+  function calcSavings() {
+    const v = parseFloat(document.getElementById('volInput').value);
+    const result = document.getElementById('calcResult');
+    const amt = document.getElementById('resultAmt');
+    if (!isNaN(v) && v > 0) {
+      const annual = v * 0.027 * 12;
+      amt.textContent = annual.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+      result.classList.add('show');
+    }
+  }
+
+  document.getElementById('volInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') calcSavings();
+  });
+</script>
+</body>
+</html>
